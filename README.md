@@ -309,6 +309,8 @@ You can also define the `LOG_LEVEL` macro in your `platform_logger.h` file, befo
 #include <CircularBufferLogger.h>
 ```
 
+All logging statements can be removed from the binary by setting the compile-time level to `LOG_LEVEL_OFF`.
+
 **Currently, compile-time filtering is only supported if you use the global logger instance with the provided library macros.**
 
 ### Auto-Flush Behavior
@@ -353,9 +355,9 @@ The setting can be changed in your build system or by defining the desired value
 #include <CircularBufferLogger.h>
 ```
 
-### Disable All Logging Calls
+### Disable Logging by Default
 
-You can remove all logging calls from the binary at compile-time by defining `LOG_EN_DEFAULT` to `false`. 
+By default, logging calls will be automatically added to the log buffer. You can disable this default behavior by defining `LOG_EN_DEFAULT` to `false`. In this mode, log calls remain in the binary, but are not added to the buffer until logging is enabled.
 
 The setting can be changed in your build system or by defining the desired value in `platform_logger.h` before including the necessary strategy library header.
 
@@ -367,8 +369,6 @@ The setting can be changed in your build system or by defining the desired value
 #define LOG_EN_DEFAULT false
 #include <CircularBufferLogger.h>
 ```
-
-Currently, compile-time filtering is only supported if you use the global logger instance with the provided library macros.
 
 ## Run-Time Configuration
 
