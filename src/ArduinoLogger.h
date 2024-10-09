@@ -67,10 +67,14 @@
 
 #ifndef LOG_LEVEL_SHORT_NAMES
 /// Users can override these default short names with a compiler definition
-#define LOG_LEVEL_SHORT_NAMES                                                             \
-	{                                                                                     \
-		"O", LOG_LEVEL_CRITICAL_PREFIX, LOG_LEVEL_ERROR_PREFIX, LOG_LEVEL_WARNING_PREFIX, \
-			LOG_LEVEL_INFO_PREFIX, LOG_LEVEL_DEBUG_PREFIX,                                \
+#define LOG_LEVEL_SHORT_NAMES      \
+	{                              \
+		"O",                       \
+		LOG_LEVEL_CRITICAL_PREFIX, \
+		LOG_LEVEL_ERROR_PREFIX,    \
+		LOG_LEVEL_WARNING_PREFIX,  \
+		LOG_LEVEL_INFO_PREFIX,     \
+		LOG_LEVEL_DEBUG_PREFIX,    \
 	}
 #endif
 

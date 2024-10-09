@@ -14,7 +14,8 @@ TEST_CASE("Defaults", "[PlatformLogger]")
 	CHECK(false == PlatformLogger::echo());
 	CHECK(LOG_LEVEL_LIMIT() == PlatformLogger::level());
 
-	auto level = PlatformLogger::level(static_cast<log_level_e>(static_cast<int>(PlatformLogger::level()) + 1));
+	auto level = PlatformLogger::level(
+		static_cast<log_level_e>(static_cast<int>(PlatformLogger::level()) + 1));
 	CHECK(LOG_LEVEL_LIMIT() == level);
 }
 
@@ -158,4 +159,3 @@ TEST_CASE("PlatformLogger: Log Macro", "[PlatformLogger]")
 	CHECK(PlatformLogger::auto_flush() == false);
 	logautoflush(original_flush);
 }
-
