@@ -884,7 +884,7 @@ class PlatformLogger_t
 
 #define logflush() PlatformLogger::flush();
 #define loglevel(lvl) PlatformLogger::level(lvl);
-#define logecho(echo) PlatformLogger::echo(echo);
+#define logecho(en) PlatformLogger::echo(en);
 #define logclear() PlatformLogger::clear();
 #define logautoflush(en) PlatformLogger::auto_flush(en);
 
