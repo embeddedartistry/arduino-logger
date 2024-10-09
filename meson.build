@@ -38,6 +38,13 @@ if get_option('enable-pedantic-error') == true
 	desired_common_compile_flags += '-pedantic-error'
 endif
 
+# Disable Format Security Flags - we know that we are intentionally
+# passing around format string variables in sub-functions.
+desired_common_compile_flags += [
+	'-Wno-format-nonliteral',
+	'-Wno-format-security'
+]
+
 compile_settings_list = [
 	{'lang': 'cpp', 'compiler': host_cpp_compiler, 'flags': desired_cpp_compile_flags, 'isnative': false},
 	{'lang': 'cpp', 'compiler': native_cpp_compiler, 'flags': desired_native_cpp_compile_flags, 'isnative': true},
