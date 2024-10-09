@@ -2,6 +2,9 @@
 #define ARDUINO_LOGGER_PLATFORM_LOGGER_H_
 
 #include "ArduinoLogger_definitions.h"
+#if !defined(__AVR__)
+#include <utility>
+#endif
 
 /** Declare a static platform logger instance.
  *
