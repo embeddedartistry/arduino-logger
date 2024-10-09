@@ -100,16 +100,16 @@ You can also create a global logging instance. This approach is useful if you ha
 
 First, you will need to [create a header which selects or defines a logging strategy](#selecting-a-logging-strategy). This header must be included in your application.
 
-For this approach, you can use whatever alias name you want. You do not need to stick to `PlatformLogger` since the macros are not being used. For example, you could call the alias `Log`:
+The wrapper class, `PlatformLogger_t`, enforces a single logger instance. This type takes the desired Logging Strategy type as a template method. For example, you could create a define circular buffer logging instance and call it `Log`:
 
 ```
 using Log = PlatformLogger_t<CircularLogBufferLogger<1024>>;
 ```
 
-The wrapper class, `PlatformLogger_t`, enforces a single logger instance for a given class. To interact with the logger instance, you invoke the static member methods:
+To interact with the logger instance, you invoke the static member methods provided by `PlatformLogger_t`:
 
 ```
-PlatformLogger::debug("This line is added to the log buffer from setup\n");
+Log::debug("This line is added to the log buffer from setup\n");
 ```
 
 All logging interfaces are supported, as well as the `flush()`, `clear()`, `level(log_level_e)`, and `echo(bool)` functions.
@@ -122,11 +122,17 @@ If you need to invoke a method which isn't supported in the global interface, yo
 PlatformLogger::inst().myCustomFunction();
 ```
 
+If you want to use the logging macros with your global logger, you should use the expected `PlatformLogger` name.
+
 ### Using a Global Logger Instance with Macros
 
 If you do not want to declare a local instance or a global class directly, you can instead use logging macros which reference a standard definition for a global logger. At this time, only these interfaces support removal of unwanted log statements at compile-time.
 
-First, you will need to [create a header which selects or defines a logging strategy](#selecting-a-logging-strategy). This header must be included in your application.
+First, you will need to [create a header which selects or defines a logging strategy](#selecting-a-logging-strategy). This header must be included in your application. You will need to create an alias called `PlatformLogger` corresponding to your strategy. This name **must** be used, as it is expected by the macros.
+
+```
+using PlatformLogger = PlatformLogger_t<CircularLogBufferLogger<1024>>;
+```
 
 To interact with the logger, use the following macros:
 
