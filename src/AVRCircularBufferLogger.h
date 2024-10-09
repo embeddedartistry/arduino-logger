@@ -7,7 +7,7 @@
 #define LOG_AUTOFLUSH_DEFAULT false
 #endif
 
-#include "ArduinoLogger.h"
+#include "ArduinoLogger_base.h"
 #include "internal/circular_buffer.hpp"
 #include <avr/wdt.h>
 

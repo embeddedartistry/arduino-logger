@@ -2,7 +2,7 @@
 #define AVR_SD_FILE_LOGGER_H_
 
 #include "Arduino.h"
-#include "ArduinoLogger.h"
+#include "ArduinoLogger_base.h"
 #include "SdFat.h"
 #include "internal/circular_buffer.hpp"
 #include <EEPROM.h>
