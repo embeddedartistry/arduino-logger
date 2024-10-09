@@ -547,7 +547,7 @@ class LoggerBase
 	 * is full and then call flush(). Otherwise, we forward the character to
 	 * the logging strategy's log_putc() implementation.
 	 *
-	 * Deived classes may override this function if desired.
+	 * Derived classes may override this function if desired.
 	 *
 	 * @param c The character to insert into the log buffer.
 	 */
