@@ -1,7 +1,7 @@
 #ifndef TEST_HELPER_HPP_
 #define TEST_HELPER_HPP_
 
-#include <ArduinoLogger.h>
+#include <ArduinoLogger_definitions.h>
 #include <string>
 
 constexpr size_t prefix_len = 4;

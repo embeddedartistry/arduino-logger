@@ -1,4 +1,4 @@
-#include <ArduinoLogger.h>
+#include <ArduinoLogger_base.h>
 #include <catch.hpp>
 #include <string>
 #include <test_helper.hpp>

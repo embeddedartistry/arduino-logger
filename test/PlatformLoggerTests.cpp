@@ -1,3 +1,4 @@
+#include <ArduinoLogger_platform_logger.h>
 #include <CircularBufferLogger.h>
 #include <catch.hpp>
 #include <string>
