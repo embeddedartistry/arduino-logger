@@ -68,8 +68,6 @@ if meson.is_cross_build()
 	# This library uses `static`, which is not defined for avr-libc
 	add_project_arguments('-fno-threadsafe-statics', language: 'cpp', native: false)
 
-	libPrintf_dep = arduinoprintf.get_variable('libPrintf_dep')
-
 	arduinocore = subproject('arduinocore-avr')
 	arduinocore_dep = arduinocore.get_variable('arduinocore_dep')
 	arduinocore_main_dep = arduinocore.get_variable('arduinocore_main_dep')
