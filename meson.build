@@ -73,7 +73,6 @@ if meson.is_cross_build()
 	arduinocore_main_dep = arduinocore.get_variable('arduinocore_main_dep')
 	arduinocore_eeprom_dep = arduinocore.get_variable('arduinocore_eeprom_dep')
 
-	arduinoprintf = subproject('arduino-printf')
 	libPrintf_dep = arduinoprintf.get_variable('libPrintf_dep')
 
 	logger_includes = include_directories('src')
