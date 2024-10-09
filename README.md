@@ -372,17 +372,25 @@ The setting can be changed in your build system or by defining the desired value
 
 ## Run-Time Configuration
 
-You can control the run-time logging level using the `loglevel()` macro. This will tell the logging library to filter out levels below the specified priority level.
+### Active Logging Level
+
+You can control the run-time logging level using the `loglevel()` macro or the `level` member function. This will tell the logging library to filter out levels below the specified priority level.
 
 ```
 loglevel(log_level_e::info)
 ```
 
-You can control the echo-to-console behavior during runtime with the `logecho()` macro. This will tell the logging library to enable/disable printing logging calls via `printf()`.
+### Echo to Console
+
+You can control the echo-to-console behavior during runtime with the `logecho()` macro or the `echo` member function. This will tell the logging library to enable/disable printing logging calls via `printf()`.
 
 ```
 logecho(true); // enables echoing via printf()
 ```
+
+### Auto-flush Behavior
+
+You can enable or disable auto-flushing behavior with the `auto_flush` member function. When auto-flushing is enabled, calls to `log()` will automatically flush the contents of the buffer when it is full. If disabled, this will not occur, requiring a manual call to `flush()`.
 
 ## Examples
 
