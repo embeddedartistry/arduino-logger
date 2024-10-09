@@ -73,7 +73,7 @@ class CircularLogBufferLogger final : public LoggerBase
 	{
 		while(!log_buffer_.empty())
 		{
-			_putchar(log_buffer_.get());
+			putchar_(log_buffer_.get());
 		}
 	}
 
