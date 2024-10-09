@@ -866,5 +866,6 @@ class PlatformLogger_t
 #define loglevel(lvl) PlatformLogger::level(lvl);
 #define logecho(echo) PlatformLogger::echo(lvl);
 #define logclear() PlatformLogger::clear();
+#define logautoflush(en) PlatformLogger::auto_flush(en);
 
 #endif // ARDUINO_LOGGER_H_
