@@ -795,9 +795,19 @@ class PlatformLogger_t
 		return inst().level(l);
 	}
 
+	inline static log_level_e level()
+	{
+		return inst().level();
+	}
+
 	inline static bool echo(bool en)
 	{
 		return inst().echo(en);
+	}
+
+	inline static bool echo()
+	{
+		return inst().echo();
 	}
 
 	inline static bool auto_flush(bool enabled)
@@ -805,9 +815,19 @@ class PlatformLogger_t
 		return inst().auto_flush(enabled);
 	}
 
+	inline static bool auto_flush()
+	{
+		return inst().auto_flush();
+	}
+
 	inline static bool has_overrun()
 	{
 		return inst().has_overrun();
+	}
+
+	inline static size_t size()
+	{
+		return inst().size();
 	}
 };
 
@@ -864,7 +884,7 @@ class PlatformLogger_t
 
 #define logflush() PlatformLogger::flush();
 #define loglevel(lvl) PlatformLogger::level(lvl);
-#define logecho(echo) PlatformLogger::echo(lvl);
+#define logecho(echo) PlatformLogger::echo(echo);
 #define logclear() PlatformLogger::clear();
 #define logautoflush(en) PlatformLogger::auto_flush(en);
 
