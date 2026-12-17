@@ -35,7 +35,7 @@ if get_option('enable-werror') == true
 endif
 
 if get_option('enable-pedantic-error') == true
-	desired_common_compile_flags += '-pedantic-error'
+	desired_common_compile_flags += '-pedantic-errors'
 endif
 
 # Disable Format Security Flags - we know that we are intentionally
