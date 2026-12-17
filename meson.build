@@ -9,7 +9,7 @@ project('Arduino SDK Logger',
 		'cpp_std=gnu++11', 'build.cpp_std=gnu++11'
     ],
 	license: 'MIT',
-	meson_version: '>0.54.0',
+	meson_version: '>=1.1.0',
 	version: '1.0'
 )
 
